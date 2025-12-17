@@ -37,5 +37,5 @@ La API permite realizar operaciones CRUD (crear, leer, actualizar y eliminar) so
 1. **Clonar el repositorio:**
 
 ```bash
-git clone https://github.com/keci23-engo/Catalogo-PEA.git
+git clone https://github.com/itachixd12/exame.git
 cd Catalogo-PEA
