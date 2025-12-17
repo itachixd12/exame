@@ -1,0 +1,28 @@
+/* Estilos especiales para imágenes de Firebase */
+
+/* Permitir CORS en imágenes de Firebase */
+img[src*="firebasestorage.googleapis.com"] {
+    crossorigin: anonymous;
+    display: block;
+}
+
+/* Asegurar que las imágenes se cargan bien */
+img {
+    -webkit-user-select: none;
+    user-select: none;
+    pointer-events: auto;
+}
+
+/* Placeholders para imágenes que fallan */
+.mascota-imagen-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 8rem;
+    height: 8rem;
+    border-radius: 9999px;
+    background-color: #1e293b;
+    border: 4px solid #059669;
+    font-size: 2.25rem;
+    margin: 0 auto 1rem;
+}

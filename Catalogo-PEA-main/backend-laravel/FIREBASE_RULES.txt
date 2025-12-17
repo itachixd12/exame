@@ -1,0 +1,41 @@
+📋 CONFIGURACIÓN DE FIREBASE STORAGE - REGLAS
+
+Necesitas configurar las reglas de seguridad de Firebase Storage para permitir acceso público.
+
+PASOS:
+1. Ve a Firebase Console: https://console.firebase.google.com/
+2. Selecciona proyecto: veterinaria-585fe
+3. Ve a Storage → Reglas
+
+REEMPLAZA el contenido con esto:
+
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Permitir lectura pública de todas las imágenes
+    match /mascotas/{allPaths=**} {
+      allow read: if request.auth != null || true;
+      allow write: if request.auth != null;
+      allow delete: if request.auth != null;
+    }
+
+    // Denegar acceso a otros archivos
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+4. Haz clic en "Publicar"
+
+IMPORTANTE:
+- Estas reglas permiten que CUALQUIERA lea las imágenes (público)
+- Solo usuarios autenticados pueden subir o eliminar
+- Es perfecto para una aplicación pública de mascotas
+
+Si necesitas más restricciones, puedes cambiar:
+  allow read: if request.auth != null || true;
+a:
+  allow read: if request.auth != null;
+
+Esto haría que solo usuarios autenticados vean las imágenes.
